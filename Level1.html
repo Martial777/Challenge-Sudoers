@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niveau 1 - Inspection HTML | CTF Bandit</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .hidden-comment {
+            opacity: 0;
+            position: absolute;
+            left: -9999px;
+        }
+        
+        .invisible-text {
+            color: #ffffff;
+            background: #ffffff;
+            user-select: all;
+            padding: 5px;
+            border-radius: 3px;
+            border: 1px dashed #dee2e6;
+        }
+        
+        .invisible-text:hover {
+            background: #f8f9fa;
+            color: #212529;
+        }
+        
+        .code-block {
+            background: #f8f9fa;
+            border-left: 4px solid #dc3545;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+            font-family: 'Roboto Mono', monospace;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="level-container">
+        <!-- En-tête du niveau -->
+        <header class="level-header">
+            <div class="level-title-section">
+                <div class="level-badge">NIVEAU 1</div>
+                <h1><i class="fas fa-terminal"></i> Initiation au HTML</h1>
+                <p class="level-subtitle">Apprends à inspecter le code source d'une page web</p>
+            </div>
+            
+            <div class="level-meta">
+                <div class="meta-item">
+                    <i class="fas fa-bolt"></i>
+                    <span>Difficulté : <strong>Facile</strong></span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-star"></i>
+                    <span>Points : <strong>100</strong></span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Temps estimé : <strong>5 minutes</strong></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Section du défi -->
+        <section class="challenge-section">
+            <div class="challenge-header">
+                <h2><i class="fas fa-flag"></i> Mission</h2>
+                <div class="challenge-timer">
+                    <i class="fas fa-hourglass-half"></i>
+                    <span>Temps illimité</span>
+                </div>
+            </div>
+            
+            <div class="challenge-content">
+                <div class="challenge-intro">
+                    <p>Bienvenue dans ton premier défi ! Dans ce niveau, tu vas apprendre une compétence fondamentale en cybersécurité : <strong>l'inspection du code source HTML</strong>.</p>
+                    <p>Les développeurs web laissent parfois des informations sensibles dans le code source, pensant qu'elles ne sont pas visibles pour les utilisateurs normaux.</p>
+                </div>
+                
+                <div class="challenge-scenario">
+                    <h3><i class="fas fa-laptop-code"></i> Scénario</h3>
+                    <p>Tu es un stagiaire en cybersécurité et ton responsable te demande d'accéder à un serveur de test. Il te donne cette commande :</p>
+                    
+                    <div class="terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="terminal-title">bash — ssh</span>
+                        </div>
+                        <div class="terminal-content">
+                            <div class="terminal-line">
+                                <span class="prompt">$</span> 
+                                <span class="command">ssh stagiaire@serveur-test.local</span>
+                            </div>
+                            <div class="terminal-line">
+                                <span class="output">Mot de passe requis pour l'utilisateur 'stagiaire' :</span>
+                            </div>
+                            <div class="terminal-line">
+                                <span class="output">Le mot de passe est caché quelque part dans cette page...</span>
+                            </div>
+                            <div class="terminal-line">
+                                <span class="prompt">$</span> 
+                                <span class="cursor">█</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="challenge-task">
+                        <h4><i class="fas fa-tasks"></i> Ta mission</h4>
+                        <p>Trouve le mot de passe caché dans cette page et utilise-le pour te connecter au serveur.</p>
+                    </div>
+                </div>
+                
+                <div class="challenge-instructions">
+                    <h3><i class="fas fa-graduation-cap"></i> Comment procéder ?</h3>
+                    <div class="instructions-grid">
+                        <div class="instruction-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h5>Ouvre les outils de développement</h5>
+                                <p>Fais un <strong>clic droit</strong> sur la page et sélectionne <strong>"Inspecter"</strong> ou appuie sur <kbd>F12</kbd>.</p>
+                            </div>
+                        </div>
+                        <div class="instruction-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h5>Explore le code source</h5>
+                                <p>Regarde dans l'onglet <strong>"Elements"</strong> ou <strong>"Inspecteur"</strong>. Cherche des commentaires HTML ou du texte caché.</p>
+                            </div>
+                        </div>
+                        <div class="instruction-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h5>Trouve le mot de passe</h5>
+                                <p>Le mot de passe est caché sous une forme ou une autre dans cette page. Cherche bien !</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- INDICES VISIBLES POUR L'APPRENTISSAGE -->
+                <div class="hint-section">
+                    <div class="hint-header" onclick="toggleHint()">
+                        <h4><i class="fas fa-lightbulb"></i> Indice (clique pour voir)</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="hint-content" id="hintContent">
+                        <p>Les commentaires HTML commencent par <code>&lt;!--</code> et finissent par <code>--&gt;</code>. Ils ne sont pas visibles dans la page mais sont présents dans le code source.</p>
+                        <div class="code-block">
+                            &lt;!-- Ceci est un commentaire HTML --&gt;<br>
+                            &lt;!-- Les commentaires peuvent contenir des informations sensibles --&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section de validation -->
+        <section class="validation-section">
+            <div class="validation-card">
+                <div class="validation-header">
+                    <h3><i class="fas fa-key"></i> Validation du niveau</h3>
+                    <div class="validation-points">
+                        <i class="fas fa-star"></i>
+                        <span>100 points à gagner</span>
+                    </div>
+                </div>
+                
+                <div class="validation-content">
+                    <p>Entre le mot de passe que tu as trouvé pour valider ce niveau :</p>
+                    
+                    <form class="password-form" data-level="1">
+                        <div class="form-group">
+                            <label for="password">
+                                <i class="fas fa-lock"></i>
+                                Mot de passe du serveur :
+                            </label>
+                            <input type="text" 
+                                   id="password" 
+                                   name="password" 
+                                   placeholder="Entrez le mot de passe ici..." 
+                                   required
+                                   autocomplete="off"
+                                   autocapitalize="off"
+                                   spellcheck="false">
+                            <div class="input-hint">
+                                <i class="fas fa-info-circle"></i>
+                                Le mot de passe est sensible à la casse
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-validate">
+                                <i class="fas fa-paper-plane"></i>
+                                Valider et continuer
+                            </button>
+                            <button type="button" class="btn btn-hint" onclick="showSolutionHint()">
+                                <i class="fas fa-life-ring"></i>
+                                Aide supplémentaire
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="result"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section d'apprentissage -->
+        <section class="learning-section">
+            <h3><i class="fas fa-book-open"></i> Ce que tu apprends</h3>
+            <div class="learning-content">
+                <div class="learning-point">
+                    <div class="point-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="point-content">
+                        <h5>Inspection HTML</h5>
+                        <p>Savoir examiner le code source d'une page web est essentiel pour comprendre son fonctionnement et trouver des vulnérabilités.</p>
+                    </div>
+                </div>
+                
+                <div class="learning-point">
+                    <div class="point-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="point-content">
+                        <h5>Outils de développement</h5>
+                        <p>Les outils F12 (DevTools) sont tes meilleurs alliés pour analyser et déboguer des applications web.</p>
+                    </div>
+                </div>
+                
+                <div class="learning-point">
+                    <div class="point-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="point-content">
+                        <h5>Sécurité web</h5>
+                        <p>Ne jamais laisser d'informations sensibles dans le code source client, même cachées.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <nav class="level-navigation">
+            <a href="../index.html" class="nav-btn btn-home">
+                <i class="fas fa-home"></i>
+                <span>Accueil</span>
+            </a>
+            
+            <div class="nav-progress">
+                <div class="progress-step active">
+                    <span>1</span>
+                    <div class="step-label">En cours</div>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step">
+                    <span>2</span>
+                    <div class="step-label">Suivant</div>
+                </div>
+            </div>
+            
+            <a href="level2.html" class="nav-btn btn-next">
+                <span>Niveau suivant</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </nav>
+    </div>
+
+    <!-- === INFORMATIONS CACHÉES POUR LE DÉFI === -->
+    
+    <!-- COMMENTAIRE HTML AVEC LE MOT DE PASSE -->
+    <!-- 
+        Félicitations ! Tu as trouvé le commentaire HTML caché.
+        Le mot de passe pour ce niveau est : bandit0
+        Rappelle-toi : bandit0
+    -->
+    
+    <!-- TEXTE INVISIBLE DANS LA PAGE -->
+    <div class="invisible-text" style="position: absolute; top: 100px; left: 50px;">
+        Ce texte est invisible mais contient une information importante.
+        Le mot de passe est bandit0 (mais tu l'avais déjà trouvé dans le commentaire)
+    </div>
+    
+    <!-- ATTRIBUT DATA CACHÉ -->
+    <div id="secretData" data-password="bandit0" style="display: none;"></div>
+
+    <!-- Scripts -->
+    <script src="../script.js"></script>
+    
+    <!-- Scripts spécifiques au niveau -->
+    <script>
+        // Gestion des indices
+        function toggleHint() {
+            const content = document.getElementById('hintContent');
+            const header = document.querySelector('.hint-header');
+            
+            if (content.style.display === 'block') {
+                content.style.display = 'none';
+                header.querySelector('.fa-chevron-down').style.transform = 'rotate(0deg)';
+            } else {
+                content.style.display = 'block';
+                header.querySelector('.fa-chevron-down').style.transform = 'rotate(180deg)';
+                
+                // Animation
+                content.style.animation = 'slideIn 0.3s ease';
+            }
+        }
+        
+        // Aide supplémentaire
+        function showSolutionHint() {
+            const hint = confirm("Tu veux vraiment un indice supplémentaire ?\n\nIndice : Le mot de passe est caché dans un commentaire HTML. Fais F12 et cherche 'bandit0'");
+            
+            if (hint) {
+                // Petit easter egg
+                console.log("%c🎯 Indice activé ! Cherche 'bandit0' dans les commentaires HTML", 
+                    "color: #dc3545; font-weight: bold; font-size: 14px;");
+                
+                // Flash du commentaire
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes highlight {
+                        0% { background: transparent; }
+                        50% { background: #fff3cd; }
+                        100% { background: transparent; }
+                    }
+                    body { animation: highlight 2s ease; }
+                `;
+                document.head.appendChild(style);
+                setTimeout(() => style.remove(), 2000);
+            }
+        }
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('%c🔍 Niveau 1 chargé - Bonne chance !', 'color: #dc3545; font-weight: bold;');
+            console.log('%c💡 Astuce: Les commentaires HTML sont tes amis', 'color: #17a2b8;');
+            
+            // Masquer le contenu de l'indice par défaut
+            document.getElementById('hintContent').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
